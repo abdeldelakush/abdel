@@ -6,7 +6,22 @@
 <title>Abdel, l’assistant de ton Mac. C’est un chat.</title>
 <meta name="description" content="Un vrai chat vit sur ton écran. Il range ton Bureau, te rend des gigas et te fait HOP ! quand un mail arrive. Gratuit pour Mac, rien ne sort de ton Mac.">
 <meta name="theme-color" content="#0a0f1f">
-<link rel="icon" href="img/logo-recent-63.webp">
+<link rel="canonical" href="https://abdeldelakush.github.io/abdel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abdel">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://abdeldelakush.github.io/abdel/">
+<meta property="og:title" content="Abdel, l’assistant de ton Mac. C’est un chat.">
+<meta property="og:description" content="Il range ton Bureau, te rend des gigas et te fait HOP ! quand un mail tombe. Bêta gratuite pour Mac, rien ne part sans ton accord.">
+<meta property="og:image" content="https://abdeldelakush.github.io/abdel/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abdel, le chat qui sert d’assistant à ton Mac, et sa carte de notification">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abdel, l’assistant de ton Mac. C’est un chat.">
+<meta name="twitter:description" content="Il range ton Bureau, te rend des gigas et te fait HOP ! quand un mail tombe. Bêta gratuite pour Mac.">
+<meta name="twitter:image" content="https://abdeldelakush.github.io/abdel/img/og-image.jpg">
+<link rel="icon" href="img/logo-abdel.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,0..100;1,9..144,500..700,0..100&display=swap" rel="stylesheet">
@@ -88,7 +103,7 @@ nav .btn{height:40px;padding:0 16px;font-size:14.5px;border-radius:10px;backgrou
 .ic.parti,.ic.cache{opacity:0}
 .dock{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;gap:9px;padding:7px 10px;border-radius:18px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:3;color:#fff}
 .dock i{display:block;width:42px;height:42px;border-radius:11px;position:relative}
-.dock i.abdel{background:url(img/logo-recent-63.webp) center/cover}
+.dock i.abdel{background:url(img/logo-abdel.webp) center/cover}
 .dock i.abdel:after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.7}
 .dock .sep{width:1px;margin:4px 2px;background:currentColor;opacity:.2}
 #chat{position:absolute;left:0;pointer-events:none;will-change:transform;z-index:5;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
@@ -288,12 +303,26 @@ nav .logo img{border-radius:26px;width:120px;height:120px}nav.colle .logo img{bo
 }
 @media (max-width:520px){.quatre{grid-template-columns:1fr}}
 @media (max-width:640px){nav .wrap{height:84px;gap:10px}nav.colle .wrap{height:68px}nav .logo{font-size:22px;gap:10px}nav .logo img,nav.colle .logo img{width:56px!important;height:56px!important;border-radius:14px!important}nav .logo span{display:none}nav .btn{padding:0 14px;font-size:14px}.hero .ctas .btn,.hero .ctas .btn2{width:100%}.btn,.btn2{white-space:normal;text-align:center;height:auto;min-height:54px;padding:12px 22px}.centre-cta{padding:0 4px}}
+
+/* ===== 06/12 soir 2 : barre fine, logo net, hero plus visuel ===== */
+nav .wrap{height:76px!important}
+nav.colle .wrap{height:64px!important}
+.logo{font-size:26px!important;gap:12px!important}
+.logo img,nav .logo img,nav.colle .logo img{width:46px!important;height:46px!important;border-radius:50%!important;box-shadow:0 0 0 2px rgba(143,227,195,.7),0 6px 16px -6px rgba(0,0,0,.6)!important}
+footer .logo img{width:40px!important;height:40px!important}
+.hero{padding-top:12px}
+.hero-video{position:relative}
+.sticker-chat{position:absolute;left:-92px;bottom:34px;width:178px;z-index:3;transform:rotate(-5deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.55));pointer-events:none}
+.carte-flottante{position:absolute;right:-96px;top:92px;width:290px;z-index:3;transform:rotate(2deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.5));pointer-events:none}
+@media (max-width:1100px){.carte-flottante{right:-30px;width:230px}.sticker-chat{left:-40px;width:140px}}
+@media (max-width:900px){.carte-flottante{right:-14px;top:70px;width:200px}.sticker-chat{left:-18px;width:120px;bottom:50px}}
+@media (max-width:420px){.carte-flottante{width:170px;right:-8px}}
 </style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#"><img src="img/logo-recent-63.webp" alt="">Abdel <span>Kush</span></a>
+  <a class="logo" href="#"><img src="img/logo-abdel.webp" alt="">Abdel <span>Kush</span></a>
   <span class="sp"></span>
   <a class="lien" href="#fonctions">Ce qu'il fait</a>
   <a class="lien" href="#prix">Prix</a>
@@ -314,17 +343,19 @@ nav .logo img{border-radius:26px;width:120px;height:120px}nav.colle .logo img{bo
     <p class="mini"><span>Rien sans ton accord</span><span>Tout passe par la Corbeille</span><span>Tes fichiers restent sur ton Mac</span><span>Pas d'abonnement</span></p>
     </div>
     <div class="hero-video">
+      <img class="carte-flottante" src="img/carte-notif.png" alt="" aria-hidden="true">
       <div class="telephone">
         <video id="teaser" src="video/abdel-presentation.mp4" poster="video/abdel-presentation.jpg" autoplay muted loop playsinline preload="auto" aria-label="Teaser d'Abdel en 30 secondes"></video>
         <button id="son" type="button" class="son">🔊 Mettre le son</button>
       </div>
+      <img class="sticker-chat" src="img/couche.webp" alt="Abdel" aria-hidden="true">
       <p class="etiq"><b>●</b> Le teaser en 30 s (exemples fictifs)</p>
     </div>
   </div>
   <div class="mac" aria-hidden="true">
     <div class="cadre"><div class="ecran" id="ecran">
       <div class="barre"><b>Finder</b><span>Fichier</span><span>Édition</span><span class="opt">Présentation</span><span class="opt">Aller</span><span class="sp"></span><span class="moi">🐱</span><span>ven. 10:42</span></div>
-      <div class="notif"><img src="img/logo-recent-63.webp" alt=""><div><div class="t">Abdel <small>maintenant</small></div><p class="msg"></p></div></div>
+      <div class="notif"><img src="img/logo-abdel.webp" alt=""><div><div class="t">Abdel <small>maintenant</small></div><p class="msg"></p></div></div>
       <div class="litiere"><span>sa litière</span></div>
       <img id="chat" src="img/marche-01.webp" alt="">
       <div class="dock"><i style="background:linear-gradient(#6ac0ff,#1f6fe0)"></i><i style="background:linear-gradient(#ffd25e,#f59b1b)"></i><i style="background:linear-gradient(#7be08f,#2aa04a)"></i><i style="background:linear-gradient(#f87b8e,#d8304f)"></i><i style="background:linear-gradient(#c9a0ff,#7b47e0)"></i><span class="sep"></span><i class="abdel"></i></div>
@@ -524,7 +555,7 @@ nav .logo img{border-radius:26px;width:120px;height:120px}nav.colle .logo img{bo
     <li class="carte"><h3>Autorise</h3><p>Accepte l'accès au Bureau et aux Téléchargements : c'est là qu'il range. Pour qu'il t'annonce tes notifs, coche-le aussi dans Accessibilité et Accès complet au disque.</p></li>
   </ol>
   <div class="centre-cta">
-    <a class="btn" href="Abdel-beta.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger Abdel · bêta gratuite, 35 Mo</a>
+    <a class="btn" href="https://github.com/abdeldelakush/abdel/releases/latest/download/Abdel-beta.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger Abdel · bêta gratuite, 35 Mo</a>
   </div>
 </div></section>
 
@@ -543,7 +574,7 @@ nav .logo img{border-radius:26px;width:120px;height:120px}nav.colle .logo img{bo
 
 <section><div class="wrap">
   <div class="final">
-    <img src="img/logo-recent-63.webp" alt="">
+    <img src="img/logo-abdel.webp" alt="">
     <h2>Adopte Abdel. Ton Mac va adorer.</h2>
     <p>Gratuit, sans abonnement, et il ne réclame que des caresses.</p>
     <div class="ctas"><a class="btn" href="#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger gratuitement</a></div>
@@ -551,7 +582,7 @@ nav .logo img{border-radius:26px;width:120px;height:120px}nav.colle .logo img{bo
 </div></section>
 
 <footer><div class="wrap">
-  <a class="logo" href="#"><img src="img/logo-recent-63.webp" alt="">Abdel <span>Kush</span></a>
+  <a class="logo" href="#"><img src="img/logo-abdel.webp" alt="">Abdel <span>Kush</span></a>
   <span class="sp"></span>
   <a href="https://www.instagram.com/abdeldelakush" target="_blank" rel="noopener">Instagram</a>
   <a href="https://www.tiktok.com/@abdeldelakush" target="_blank" rel="noopener">TikTok</a>

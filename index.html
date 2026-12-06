@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdel, l’assistant de ton Mac. C’est un chat.</title>
+<meta name="description" content="Un vrai chat vit sur ton écran. Il range ton Bureau, te rend des gigas et te fait HOP ! quand un mail arrive. Gratuit pour Mac, rien ne sort de ton Mac.">
+<meta name="theme-color" content="#0a0f1f">
+<link rel="icon" href="img/logo-recent-63.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,0..100;1,9..144,500..700,0..100&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0a0f1f;      /* fond */
+  --nuit2:#10172e;     /* bandes */
+  --carte:rgba(255,255,255,.04);
+  --bord:rgba(255,255,255,.09);
+  --texte:#eef2fa;
+  --gris:#a9b3cb;
+  --menthe:#8fe3c3;    /* l'accent */
+  --menthe-fonce:#08231a;
+  --indigo:#5668e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--texte);font:16.5px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.04em}
+h1{font-weight:800;font-size:clamp(44px,6.6vw,84px);line-height:1;max-width:15ch;margin:22px auto 0}
+h2{font-weight:800;font-size:clamp(34px,4.4vw,54px);line-height:1.04}
+h3{font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+p{margin:0}
+.gris{color:var(--gris)}
+.mark{background:linear-gradient(90deg,#8fe3c3,#d4f8ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sur{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--menthe);margin-bottom:14px}
+.titre{text-align:center;max-width:760px;margin:0 auto 56px}
+.titre p{font-size:clamp(17px,1.5vw,19px);margin-top:18px;color:var(--gris)}
+:focus-visible{outline:2px solid var(--menthe);outline-offset:3px;border-radius:8px}
+
+/* boutons */
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:12px;font-weight:600;font-size:15.5px;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn{background:var(--menthe);color:var(--menthe-fonce);box-shadow:0 10px 30px -10px rgba(143,227,195,.55)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px -10px rgba(143,227,195,.7)}
+.btn2{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn2:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* barre du haut */
+nav{position:sticky;top:0;z-index:40;transition:background .25s,box-shadow .25s}
+nav.colle{background:rgba(10,15,31,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--bord)}
+nav .wrap{display:flex;align-items:center;gap:30px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font:700 19px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(143,227,195,.5)}
+.logo span{opacity:.55;font-weight:600}
+nav .sp{flex:1}
+nav .lien{font-size:15px;font-weight:500;color:var(--gris)}
+nav .lien:hover{color:#fff}
+nav .btn{height:40px;padding:0 16px;font-size:14.5px;border-radius:10px;background:#fff;color:var(--nuit);box-shadow:none}
+
+/* ===== hero ===== */
+.hero{position:relative;text-align:center;padding:34px 0 110px;overflow:hidden;
+  background:radial-gradient(900px 520px at 50% 78%,rgba(143,227,195,.18),rgba(143,227,195,0) 65%),radial-gradient(700px 420px at 12% 0,rgba(86,104,230,.26),rgba(86,104,230,0) 65%)}
+.pastille{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 7px;border-radius:999px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#cfd6e6}
+.pastille b{padding:2px 9px;border-radius:999px;font-size:12px;background:var(--menthe);color:var(--menthe-fonce)}
+.sous{font-size:clamp(17px,1.6vw,20px);max-width:600px;margin:22px auto 0;color:var(--gris)}
+.ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.mini{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--gris)}
+.mini span:before{content:"✓";margin-right:6px;font-weight:700;color:var(--menthe)}
+
+/* le Mac et son Bureau en bazar */
+.mac{width:min(1060px,94vw);margin:46px auto 0;position:relative;filter:drop-shadow(0 30px 90px rgba(143,227,195,.2))}
+.cadre{background:#0c0c0f;border-radius:22px 22px 0 0;padding:13px 13px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ecran{position:relative;aspect-ratio:16/10;border-radius:7px;overflow:hidden;
+  background:radial-gradient(70% 90% at 0 0,#3b49b0 0,rgba(59,73,176,0) 60%),radial-gradient(70% 90% at 100% 100%,#1f8f74 0,rgba(31,143,116,0) 60%),#141a36}
+.socle{height:16px;margin:0 -4.5%;border-radius:0 0 18px 18px;position:relative;background:linear-gradient(#3a404c,#1b1e26)}
+.socle:before{content:"";position:absolute;left:50%;top:0;width:15%;height:6px;margin-left:-7.5%;border-radius:0 0 9px 9px;background:rgba(0,0,0,.25)}
+.barre{position:absolute;left:0;right:0;top:0;height:26px;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:12.5px;font-weight:500;background:rgba(10,14,30,.45);color:#e8ecf6;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:4;text-align:left}
+.barre b{font-weight:700}.barre .sp{flex:1}.barre .moi{font-size:14px}
+.ic{position:absolute;width:92px;text-align:center;font-size:11.5px;font-weight:500;line-height:1.25;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);transition:opacity .5s,transform .5s;z-index:2}
+.ic i{display:block;width:44px;height:54px;margin:0 auto 6px;background:#fff;border-radius:4px;position:relative;clip-path:polygon(0 0,70% 0,100% 22%,100% 100%,0 100%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.ic i:before{content:"";position:absolute;right:0;top:0;width:30%;height:22%;background:linear-gradient(to bottom left,transparent 50%,#d6dbe4 50%)}
+.ic i:after{content:attr(data-e);position:absolute;left:5px;right:5px;bottom:7px;border-radius:3px;background:var(--c);color:#fff;font:800 9px/1.5 Inter;letter-spacing:.05em;font-style:normal;text-shadow:none}
+.ic.porte{z-index:6;transition:left .3s ease-in,top .3s ease-in,transform .3s}
+.ic.porte span{display:none}
+.ic.parti,.ic.cache{opacity:0}
+.dock{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;gap:9px;padding:7px 10px;border-radius:18px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:3;color:#fff}
+.dock i{display:block;width:42px;height:42px;border-radius:11px;position:relative}
+.dock i.abdel{background:url(img/logo-recent-63.webp) center/cover}
+.dock i.abdel:after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.7}
+.dock .sep{width:1px;margin:4px 2px;background:currentColor;opacity:.2}
+#chat{position:absolute;left:0;pointer-events:none;will-change:transform;z-index:5;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+.litiere{position:absolute;z-index:4;border-radius:10px 10px 26px 26px;background:linear-gradient(#eef2f8,#b8c2d4);box-shadow:inset 0 -7px 0 rgba(0,0,0,.12),0 10px 18px -10px rgba(0,0,0,.6)}
+.litiere:before{content:"";position:absolute;left:8%;right:8%;top:-4px;height:13px;border-radius:7px;background:radial-gradient(circle at 4px 4px,#efe3cc 2.4px,transparent 3px) 0 0/9px 9px,#dccbaa}
+.litiere span{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:600 11.5px Inter;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#13203f}
+.notif{position:absolute;top:36px;right:12px;width:min(310px,46%);display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;padding:11px 13px;border-radius:15px;background:rgba(30,36,60,.8);color:#eef2fa;box-shadow:0 10px 30px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);font-size:12.5px;line-height:1.35;text-align:left;z-index:7;transform:translateX(120%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.notif.on{transform:none;opacity:1}
+.notif img{width:38px;height:38px;border-radius:9px;object-fit:cover}
+.notif .t{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
+.notif .t small{font-weight:500;opacity:.55}
+.notif p{margin:2px 0 0}
+.ono{position:absolute;z-index:8;font:900 italic 20px/1 "Inter Tight",sans-serif;padding:5px 12px;border-radius:999px;background:var(--menthe);color:var(--menthe-fonce);pointer-events:none;animation:pop 1.1s ease-out forwards;white-space:nowrap}
+@keyframes pop{0%{transform:scale(.3) rotate(-7deg);opacity:0}15%{transform:scale(1.12) rotate(-7deg);opacity:1}100%{transform:translateY(-44px) rotate(-7deg);opacity:0}}
+
+/* ===== sections ===== */
+section{padding:120px 0;position:relative}
+.bande{background:var(--nuit2);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)}
+
+/* fonctions */
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:20px;padding:30px;transition:transform .2s,border-color .2s}
+.carte:hover{transform:translateY(-3px);border-color:rgba(143,227,195,.35)}
+.icone{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(143,227,195,.12);color:var(--menthe);margin-bottom:22px}
+.icone svg{width:24px;height:24px}
+.carte p{color:var(--gris);margin-top:10px;font-size:15.5px}
+
+/* captures de l'appli */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.duo + .duo{margin-top:130px}
+.duo h2{margin-bottom:18px}
+.duo .gris{font-size:18px}
+.liste{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.liste li{position:relative;padding-left:32px;color:#d8deec}
+.liste li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(143,227,195,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fe3c3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.vitrine{position:relative;justify-self:center}
+.vitrine:before{content:"";position:absolute;inset:8% -8%;background:radial-gradient(closest-side,rgba(143,227,195,.28),rgba(86,104,230,.12) 60%,transparent);filter:blur(30px);z-index:0}
+.vitrine img{position:relative;z-index:1;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.8)}
+.vitrine.etroite{max-width:360px}
+.vitrine.large{max-width:520px}
+.etiq{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14px;color:var(--gris)}
+.etiq b{color:var(--menthe);font-weight:600}
+
+/* le vrai Abdel */
+.vrai{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:560px}
+.bento figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--bord)}
+.bento figure:first-child{grid-row:1/3}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.bento figure:hover img{transform:scale(1.04)}
+.bento figcaption{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(10,15,31,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:600}
+.citation{margin-top:34px;padding:26px 28px;border-radius:18px;background:var(--carte);border:1px solid var(--bord)}
+.citation q{display:block;font:700 22px/1.3 "Inter Tight",sans-serif;letter-spacing:-.02em;quotes:"« " " »"}
+.citation p{color:var(--gris);margin-top:10px;font-size:15px}
+.reseaux{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.reseaux .btn2{height:44px;font-size:15px}
+
+/* prix */
+.prix{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:940px;margin:0 auto}
+.plan{position:relative;border-radius:24px;padding:36px;background:var(--carte);border:1px solid var(--bord);display:flex;flex-direction:column}
+.plan.pro{border:1.5px solid transparent;background:linear-gradient(#121a36,#121a36) padding-box,linear-gradient(140deg,var(--menthe),var(--indigo) 70%) border-box;box-shadow:0 30px 80px -30px rgba(143,227,195,.35)}
+.plan .nom{font:700 18px "Inter Tight",sans-serif;color:var(--gris)}
+.plan .montant{font:800 60px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:14px 0 6px}
+.plan .montant small{font-size:17px;font-weight:600;color:var(--gris);letter-spacing:0;margin-left:6px}
+.plan .detail{color:var(--gris);font-size:15px}
+.plan .liste{margin-top:26px;margin-bottom:auto}
+.plan .btn,.plan .btn2{width:100%;margin-top:30px}
+.offert{position:absolute;top:-14px;right:26px;padding:5px 13px;border-radius:999px;background:var(--menthe);color:var(--menthe-fonce);font-size:13px;font-weight:700}
+.merci{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin-top:24px;padding:14px;border-radius:16px;background:rgba(143,227,195,.08);border:1px solid rgba(143,227,195,.18)}
+.merci img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.merci p{font-size:14.5px;color:#d8deec;line-height:1.45}
+.merci b{color:var(--menthe)}
+
+/* installer */
+.etapes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:e}
+.etapes li{counter-increment:e}
+.etapes li:before{content:counter(e);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;margin-bottom:20px;background:rgba(143,227,195,.12);color:var(--menthe);font:800 17px "Inter Tight",sans-serif}
+.centre-cta{display:flex;justify-content:center;margin-top:44px}
+
+/* questions */
+.faq{max-width:780px;margin:0 auto;border-top:1px solid var(--bord)}
+details{border-bottom:1px solid var(--bord);padding:22px 4px}
+summary{font:600 18.5px "Inter Tight",sans-serif;letter-spacing:-.01em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 26px/1 Inter;color:var(--menthe);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--gris);max-width:66ch}
+
+/* appel final */
+.final{text-align:center;border-radius:30px;padding:80px 30px;background:radial-gradient(600px 300px at 50% 120%,rgba(143,227,195,.3),transparent 70%),linear-gradient(#141c3a,#0f1530);border:1px solid var(--bord)}
+.final img{width:92px;height:92px;border-radius:50%;object-fit:cover;margin:0 auto 24px;box-shadow:0 0 0 3px rgba(143,227,195,.6),0 20px 40px -10px rgba(0,0,0,.6)}
+.final p{color:var(--gris);font-size:18px;margin-top:16px}
+
+footer{padding:50px 0 60px;color:var(--gris);font-size:14.5px}
+footer .wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+footer .sp{flex:1}
+footer a:hover{color:#fff}
+footer .logo{color:var(--texte)}
+
+@media (max-width:900px){
+  nav .lien{display:none}
+  section{padding:84px 0}
+  .trois,.duo,.vrai,.prix,.etapes{grid-template-columns:1fr}
+  .duo{gap:44px}.duo + .duo{margin-top:90px}
+  .duo .vitrine{order:2}
+  .prix{gap:34px}
+  .bento{height:420px}
+}
+@media (max-width:760px){
+  .mini{gap:10px 16px}
+  .ic{transform:scale(.62);transform-origin:top left}
+  .dock i{width:26px;height:26px;border-radius:7px}.dock{gap:5px;padding:5px 7px}
+  .barre{font-size:10px;gap:10px;height:20px}.barre .opt{display:none}
+  .notif{top:26px;font-size:10.5px;grid-template-columns:26px 1fr;padding:7px 9px}.notif img{width:26px;height:26px}
+  .litiere span{display:none}
+  .plan{padding:28px}
+  .bento{height:340px}
+}
+
+/* ===== v7/v8 (05/12) : police qui ne fait pas « IA », logo photo plus gros, finitions pro ===== */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:17px;letter-spacing:-.003em}
+h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;font-weight:650;letter-spacing:-.012em}
+nav .wrap{height:124px}nav.colle .logo img{width:60px;height:60px}nav.colle .wrap{height:80px}.logo img{transition:width .25s,height .25s}
+.logo{gap:14px;font-size:23px}
+.logo img{width:104px;height:104px;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 10px 28px -8px rgba(0,0,0,.7)}
+footer .logo img{width:54px;height:54px}
+.btn,.btn2{height:54px;padding:0 28px;border-radius:999px;font-size:16px;letter-spacing:-.005em}
+nav .btn{height:44px;border-radius:999px;padding:0 20px}
+.carte{border-radius:22px}
+.mark{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--menthe)}
+h1,h2,.logo{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-variation-settings:"SOFT" 30}
+h1{font-weight:600;letter-spacing:-.025em;line-height:1.02}
+h2{font-weight:600;letter-spacing:-.02em;line-height:1.06}
+.logo{font-weight:600}
+.mark{font-style:italic;font-weight:500}
+
+.logo{font-size:34px;gap:18px}.logo span{opacity:.6}
+.mark{color:inherit!important;font-style:normal!important;font-weight:inherit!important}
+#balade{position:fixed;bottom:6px;left:0;width:150px;z-index:40;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));will-change:transform}
+
+nav .logo img{border-radius:26px;width:120px;height:120px}nav.colle .logo img{border-radius:14px;width:60px;height:60px}
+.vitrine-notif{max-width:420px;margin:0 auto 34px;text-align:center}
+.vitrine-notif img{width:100%;height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.45));transform:rotate(-1.5deg)}
+.vitrine-notif .etiq{margin-top:14px}
+.video-presentation{max-width:340px;margin:0 auto;text-align:center}
+.video-presentation video{width:100%;aspect-ratio:9/16;border-radius:26px;border:1px solid rgba(143,227,195,.35);box-shadow:0 30px 70px rgba(0,0,0,.5);background:#0a0f1f;display:block}
+.video-presentation .etiq{margin-top:14px}
+
+/* ===== 06/12 soir : page de vente (teaser en tête, confiance, galerie) ===== */
+.teaser{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.teaser h2{margin-bottom:18px}
+.teaser .gris{font-size:18px}
+.teaser .video-presentation{margin:0;max-width:330px;justify-self:center;position:relative}
+.teaser .video-presentation:before{content:"";position:absolute;inset:6% -14%;background:radial-gradient(closest-side,rgba(143,227,195,.3),rgba(86,104,230,.14) 62%,transparent);filter:blur(34px);z-index:0}
+.teaser .video-presentation video{position:relative;z-index:1}
+.quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.quatre .carte{padding:26px}
+.quatre h3{font-size:18px}
+.bandeau-confiance{display:flex;align-items:center;gap:18px;margin-top:34px;padding:22px 26px;border-radius:20px;background:rgba(143,227,195,.07);border:1px solid rgba(143,227,195,.22)}
+.bandeau-confiance img{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none}
+.bandeau-confiance p{color:#d8deec;font-size:16.5px;line-height:1.5}
+.bandeau-confiance b{color:var(--menthe)}
+.bientot{display:flex;gap:18px;align-items:center;margin-top:20px;padding:24px 28px;border-radius:20px;border:1.5px dashed rgba(143,227,195,.4);background:rgba(143,227,195,.05)}
+.bientot .tag{flex:none;padding:5px 13px;border-radius:999px;background:var(--menthe);color:var(--menthe-fonce);font-size:13px;font-weight:700}
+.bientot p{color:#d8deec}
+.bientot b{color:#fff}
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px;margin-top:70px}
+.galerie figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--bord);background:#0c1226}
+.galerie figure.haut{grid-row:span 2}
+.galerie figure.large{grid-column:span 2}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:10px;bottom:10px;right:10px;padding:6px 12px;border-radius:12px;background:rgba(10,15,31,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;font-weight:600;width:fit-content;max-width:100%}
+.petit{font-size:13.5px;color:var(--gris);margin-top:16px}
+/* hero en deux colonnes : texte à gauche, teaser qui tourne à droite */
+.hero-grille{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;text-align:left}
+.hero-grille h1{margin:22px 0 0;max-width:13ch}
+.hero-grille .sous{margin-left:0;margin-right:0}
+.hero-grille .ctas,.hero-grille .mini{justify-content:flex-start}
+.hero-video{justify-self:center;text-align:center;width:min(320px,100%)}
+.telephone{position:relative;border-radius:34px;padding:8px;background:linear-gradient(160deg,#2a3150,#10162b);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px -20px rgba(0,0,0,.7),0 0 120px -10px rgba(143,227,195,.35)}
+.telephone video{display:block;width:100%;aspect-ratio:9/16;border-radius:27px;background:#0a0f1f;object-fit:cover}
+.son{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);height:38px;padding:0 16px;border:0;border-radius:999px;font:600 14px -apple-system,system-ui,sans-serif;color:#fff;background:rgba(10,15,31,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:pointer;white-space:nowrap}
+.son:hover{background:rgba(10,15,31,.9)}
+.hero-video .etiq{margin-top:16px}
+@media (max-width:900px){
+  .hero-grille{grid-template-columns:1fr;gap:44px;text-align:center}
+  .hero-grille h1{margin:22px auto 0}.hero-grille .sous{margin-left:auto;margin-right:auto}
+  .hero-grille .ctas,.hero-grille .mini{justify-content:center}
+}
+@media (max-width:900px){
+  .teaser{grid-template-columns:1fr;gap:44px}
+  .teaser .video-presentation{order:2}
+  .quatre{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .bientot,.bandeau-confiance{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){.quatre{grid-template-columns:1fr}}
+@media (max-width:640px){nav .wrap{height:84px;gap:10px}nav.colle .wrap{height:68px}nav .logo{font-size:22px;gap:10px}nav .logo img,nav.colle .logo img{width:56px!important;height:56px!important;border-radius:14px!important}nav .logo span{display:none}nav .btn{padding:0 14px;font-size:14px}.hero .ctas .btn,.hero .ctas .btn2{width:100%}.btn,.btn2{white-space:normal;text-align:center;height:auto;min-height:54px;padding:12px 22px}.centre-cta{padding:0 4px}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><img src="img/logo-recent-63.webp" alt="">Abdel <span>Kush</span></a>
+  <span class="sp"></span>
+  <a class="lien" href="#fonctions">Ce qu'il fait</a>
+  <a class="lien" href="#prix">Prix</a>
+  <a class="lien" href="#questions">Questions</a>
+  <a class="btn" href="#installer">Télécharger</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap hero-grille">
+    <div class="hero-texte">
+    <span class="pastille"><b>Nouveau</b> Bêta gratuite pour Mac</span>
+    <h1>Ton Mac a enfin un <span class="mark">assistant</span>. C'est un chat.</h1>
+    <p class="sous">Abdel vit sur ton écran. Il range ton Bureau, te rend des gigas, et te fait « HOP ! » dès qu'un mail tombe. Un clic sur lui, et tout s'ouvre. Rien ne part sans ton accord.</p>
+    <div class="ctas">
+      <a class="btn" href="#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger gratuitement</a>
+      <a class="btn2" href="#confiance">Est-ce que c'est sûr ?</a>
+    </div>
+    <p class="mini"><span>Rien sans ton accord</span><span>Tout passe par la Corbeille</span><span>Tes fichiers restent sur ton Mac</span><span>Pas d'abonnement</span></p>
+    </div>
+    <div class="hero-video">
+      <div class="telephone">
+        <video id="teaser" src="video/abdel-presentation.mp4" poster="video/abdel-presentation.jpg" autoplay muted loop playsinline preload="auto" aria-label="Teaser d'Abdel en 30 secondes"></video>
+        <button id="son" type="button" class="son">🔊 Mettre le son</button>
+      </div>
+      <p class="etiq"><b>●</b> Le teaser en 30 s (exemples fictifs)</p>
+    </div>
+  </div>
+  <div class="mac" aria-hidden="true">
+    <div class="cadre"><div class="ecran" id="ecran">
+      <div class="barre"><b>Finder</b><span>Fichier</span><span>Édition</span><span class="opt">Présentation</span><span class="opt">Aller</span><span class="sp"></span><span class="moi">🐱</span><span>ven. 10:42</span></div>
+      <div class="notif"><img src="img/logo-recent-63.webp" alt=""><div><div class="t">Abdel <small>maintenant</small></div><p class="msg"></p></div></div>
+      <div class="litiere"><span>sa litière</span></div>
+      <img id="chat" src="img/marche-01.webp" alt="">
+      <div class="dock"><i style="background:linear-gradient(#6ac0ff,#1f6fe0)"></i><i style="background:linear-gradient(#ffd25e,#f59b1b)"></i><i style="background:linear-gradient(#7be08f,#2aa04a)"></i><i style="background:linear-gradient(#f87b8e,#d8304f)"></i><i style="background:linear-gradient(#c9a0ff,#7b47e0)"></i><span class="sep"></span><i class="abdel"></i></div>
+    </div></div>
+    <div class="socle"></div>
+  </div>
+</header>
+
+<section id="confiance"><div class="wrap">
+  <div class="titre">
+    <span class="sur">Tu gardes la main</span>
+    <h2>Rien ne se passe <span class="mark">sans toi</span>.</h2>
+    <p>Une appli qui range ton Mac, ça doit rassurer. Alors Abdel propose, tu décides. Toujours.</p>
+  </div>
+  <div class="quatre">
+    <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Tu valides chaque ménage</h3><p>Abdel te montre ce qu'il compte enlever et combien ça libère. Tu coches, tu confirmes. Les gros fichiers ne sont jamais cochés d'office.</p></div>
+    <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></div><h3>Tout passe par la Corbeille</h3><p>Une erreur ? Tu ressors le fichier. Seul « Vider la litière » supprime pour de bon, et il te le redemande.</p></div>
+    <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Tes souvenirs, jamais touchés</h3><p>Photos, vidéos et sons ne sont jamais proposés. Pareil pour tes dossiers synchronisés et tes bibliothèques de musique.</p></div>
+    <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Rien ne sort de ton Mac</h3><p>Pas de compte, pas de serveur, pas de connexion internet. Abdel lit ce qu'il faut pour t'aider, et il oublie.</p></div>
+  </div>
+  <div class="bandeau-confiance">
+    <img src="img/train-sac.webp" alt="Abdel dans son sac de transport">
+    <p><b>Et si tu changes d'avis ?</b> Tu coupes les annonces, le ménage automatique ou Abdel lui-même d'un clic, dans ses réglages. Il boude cinq minutes, puis il te pardonne.</p>
+  </div>
+</div></section>
+
+<section id="fonctions"><div class="wrap">
+  <div class="titre">
+    <span class="sur">Ce qu'il fait</span>
+    <h2>Un assistant de Mac. Avec des <span class="mark">moustaches</span>.</h2>
+    <p>Les nettoyeurs classiques sont froids et te font peur pour vendre. Abdel fait le boulot, te prévient de ce qui compte, et te fait sourire au passage.</p>
+  </div>
+  <div class="trois">
+    <div class="carte">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg></div>
+      <h3>Il range ton Bureau</h3>
+      <p>Captures, PDF, images : tout part dans le bon dossier. Rien n'est supprimé, et un clic remet tout comme avant.</p>
+    </div>
+    <div class="carte">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12l4-3"/><path d="M4 16v4h4"/></svg></div>
+      <h3>Il te rend de la place</h3>
+      <p>Vieux téléchargements, caches, journaux : il renifle ce qui dort et te dit combien de gigas tu gagnes. Puis sieste.</p>
+    </div>
+    <div class="carte">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/><path d="M10 12l4 4M14 12l-4 4"/></svg></div>
+      <h3>Tout passe par sa litière</h3>
+      <p>Sa litière, c'est ta Corbeille : tu peux tout ressortir. Tes photos, vidéos et sons, il n'y touche jamais.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="bande"><div class="wrap">
+  <div class="duo">
+    <div>
+      <span class="sur">Un clic</span>
+      <h2>Un clic sur Abdel. C'est tout.</h2>
+      <p class="gris">Clique sur le chat : sa bulle te montre l'espace libre, ce qu'il peut nettoyer, et un gros bouton « Tout nettoyer ».</p>
+      <ul class="liste">
+        <li>Bureau, Téléchargements, caches et Corbeille d'un coup d'œil</li>
+        <li>Tes mails non lus et de qui ils viennent</li>
+        <li>Il se balade, fait la sieste, chasse ta souris</li>
+        <li>Des petits sons, et « PLOUF ! » quand il jette un fichier</li>
+        <li>Ses dossiers secrets sur Insta et TikTok</li>
+      </ul>
+      <p class="etiq"><b>●</b> Capture de la vraie appli</p>
+    </div>
+    <div class="vitrine etroite"><img src="img/panneau-assistant.png" alt="Le panneau d'Abdel : espace libre, Tout nettoyer, Abdel Pro, mails non lus"></div>
+  </div>
+  <div class="duo">
+    <div class="vitrine large"><img src="img/nettoyage.png" alt="La fenêtre du grand nettoyage, classée par rubrique"></div>
+    <div>
+      <span class="sur">Grand nettoyage</span>
+      <h2>Tu coches. Il fait le reste.</h2>
+      <p class="gris">Le grand nettoyage range tout par rubrique, avec la place gagnée. Rien ne part sans ton accord, et les gros fichiers ne sont jamais cochés d'office.</p>
+      <ul class="liste">
+        <li>Tu vois ce qui part, et combien ça libère</li>
+        <li>Lui, il bosse. Toi, tu regardes.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="hop"><div class="wrap">
+  <div class="titre">
+    <span class="sur">Ton assistant</span>
+    <h2>Un mail tombe ? <span class="mark">HOP !</span></h2>
+    <p>Tu regardes une vidéo, tu bosses, tu scrolles : Abdel bondit, te dit qui t'écrit et de quoi ça parle. Tu cliques sur lui, l'appli s'ouvre. Fini les notifs grises qu'on ignore.</p>
+  </div>
+  <div class="vitrine-notif"><img src="img/carte-notif.png" alt="La carte de notification d'Abdel : nouveau message, aperçu complet au survol, bouton Ouvrir"><p class="etiq"><b>●</b> La vraie carte d'Abdel (message d'exemple) : survole-la, tu lis tout sans ouvrir l'appli</p></div>
+  <div class="trois">
+    <div class="carte">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+      <h3>Tes mails</h3>
+      <p>Qui t'écrit, l'objet, les premières lignes. Un mail inutile ? Un bouton « Supprimer » le met à la corbeille, sans même ouvrir Mail. Un clic sur Abdel : tes non lus et tes brouillons.</p>
+    </div>
+    <div class="carte">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <h3>Tes messages et tes applis</h3>
+      <p>WhatsApp, Messages, Instagram, Calendrier : chaque notif de ton Mac, Abdel te l'apporte. Même en « Ne pas déranger ».</p>
+    </div>
+    <div class="carte">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h3>Rien ne sort de ton Mac</h3>
+      <p>Pas de compte, pas de serveur, pas d'internet. Abdel lit, annonce, et oublie. Tu coupes tout d'un clic.</p>
+    </div>
+  </div>
+  <div class="bientot">
+    <span class="tag">Bientôt</span>
+    <p><b>Le ménage de tes mails.</b> Spams, mails déjà supprimés, newsletters que tu ne lis jamais : Abdel te les montrera, et tu valideras avant que quoi que ce soit parte. En préparation, pas encore dans la bêta.</p>
+  </div>
+</div></section>
+
+<section id="abdel"><div class="wrap vrai">
+  <div class="bento">
+    <figure><img src="img/vrai-59.webp" alt="Abdel, octobre 2026"><figcaption>Le patron, en TGV</figcaption></figure>
+    <figure><img src="img/vrai-63.webp" alt="Abdel au soleil, collier pizza"><figcaption>Inspection du jardin</figcaption></figure>
+    <figure><img src="img/vrai-1.webp" alt="Abdel en gros plan"><figcaption>La médaille, toujours</figcaption></figure>
+  </div>
+  <div>
+    <span class="sur">Le vrai Abdel</span>
+    <h2>Oui, Abdel existe vraiment.</h2>
+    <p class="gris" style="font-size:18px;margin-top:18px">C'est un vrai chat, avec un collier bleu, une médaille et un caractère de patron. Ses aventures sortent en « Dossiers d'Abdel » sur Instagram et TikTok.</p>
+    <div class="citation">
+      <q>Les potes qui testent la bêta sont pliés de rire.</q>
+      <p>Voir Abdel traîner leurs fichiers jusqu'à sa litière, ça les fait marrer. Et à la fin, leur Bureau est vraiment propre.</p>
+    </div>
+    <div class="reseaux">
+      <a class="btn2" href="https://www.instagram.com/abdeldelakush" target="_blank" rel="noopener">Instagram · @abdeldelakush</a>
+      <a class="btn2" href="https://www.tiktok.com/@abdeldelakush" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="galerie">
+    <figure class="haut large"><img src="img/photo-hero.webp" alt="Abdel au jardin, collier bleu" loading="lazy"><figcaption>Le directeur, en pleine réflexion</figcaption></figure>
+    <figure><img src="img/gazon.webp" alt="Abdel sur le gazon" loading="lazy"><figcaption>Inspection du jardin</figcaption></figure>
+    <figure><img src="img/transat.webp" alt="Abdel sur un transat" loading="lazy"><figcaption>Pause réglementaire</figcaption></figure>
+    <figure><img src="img/train-face.webp" alt="Abdel dans son sac de transport, au train" loading="lazy"><figcaption>Voyage en première classe</figcaption></figure>
+    <figure><img src="img/plantes.webp" alt="Abdel entre les plantes" loading="lazy"><figcaption>Contrôle qualité</figcaption></figure>
+    <figure class="large"><img src="img/terrasse.webp" alt="La terrasse d'Abdel" loading="lazy" style="object-position:center 30%"><figcaption>Son bureau, côté jardin</figcaption></figure>
+    <figure><img src="img/assis.webp" alt="Abdel assis dans un fauteuil" loading="lazy"><figcaption>En télétravail</figcaption></figure>
+    <figure><img src="img/herbe.webp" alt="Abdel allongé dans l'herbe" loading="lazy"><figcaption>Sieste, mode avion</figcaption></figure>
+  </div>
+  <p class="petit" style="text-align:center">Toutes les photos sont de vraies photos d'Abdel. Ses aventures complètes : « Les Dossiers d'Abdel » sur Instagram et TikTok.</p>
+</div></section>
+
+<section id="prix" class="bande"><div class="wrap">
+  <div class="titre">
+    <span class="sur">Prix</span>
+    <h2>Le ménage est gratuit. Pour toujours.</h2>
+    <p>Le Pro, c'est pour qu'Abdel bosse tout seul. Et pour remplir sa gamelle.</p>
+  </div>
+  <div class="prix">
+    <div class="plan">
+      <div class="nom">Abdel</div>
+      <div class="montant">0 €</div>
+      <p class="detail">Tout le nettoyage, sans limite.</p>
+      <ul class="liste">
+        <li>Rangement du Bureau</li>
+        <li>Grand nettoyage : téléchargements, caches, journaux</li>
+        <li>Vider la litière, repérer les gros fichiers</li>
+        <li>Abdel, ses jeux et ses sons</li>
+      </ul>
+      <a class="btn2" href="#installer">Télécharger gratuitement</a>
+    </div>
+    <div class="plan pro">
+      <span class="offert">Offert pendant la bêta</span>
+      <div class="nom">Abdel Pro</div>
+      <div class="montant">2,99 €<small>une seule fois</small></div>
+      <p class="detail">Pas d'abonnement.</p>
+      <ul class="liste">
+        <li>Ménage tout seul chaque semaine</li>
+        <li>Alerte quand ton disque est presque plein</li>
+        <li>Désinstalleur : l'appli et tous ses restes</li>
+        <li>Doublons et photos floues</li>
+        <li>Toutes tes notifs annoncées par Abdel (WhatsApp, Messages…)</li>
+        <li>Bientôt : des costumes pour Abdel</li>
+      </ul>
+      <div class="merci">
+        <img src="img/langue.webp" alt="Abdel qui se lèche les babines">
+        <p><b>Merci l'humain !</b> Ton achat paie mes croquettes et mes pâtés. Le ventre plein, je bosse encore mieux.</p>
+      </div>
+      <a class="btn" href="#installer">Avoir Abdel Pro</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="installer"><div class="wrap">
+  <div class="titre">
+    <span class="sur">Installation</span>
+    <h2>Adopter Abdel, c'est deux minutes.</h2>
+    <p>L'appli n'est pas encore signée par Apple, donc macOS demande une confirmation la première fois.</p>
+  </div>
+  <ol class="etapes">
+    <li class="carte"><h3>Télécharge</h3><p>Ouvre le zip et glisse <b>Abdel</b> dans Applications.</p></li>
+    <li class="carte"><h3>Ouvre-le</h3><p>Clic droit sur Abdel, puis <b>Ouvrir</b>, et confirme. Une seule fois.</p></li>
+    <li class="carte"><h3>Autorise</h3><p>Accepte l'accès au Bureau et aux Téléchargements : c'est là qu'il range. Pour qu'il t'annonce tes notifs, coche-le aussi dans Accessibilité et Accès complet au disque.</p></li>
+  </ol>
+  <div class="centre-cta">
+    <a class="btn" href="Abdel-beta.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger Abdel · bêta gratuite, 35 Mo</a>
+  </div>
+</div></section>
+
+<section id="questions" class="bande"><div class="wrap">
+  <div class="titre"><span class="sur">Questions</span><h2>Tu te demandes peut-être…</h2></div>
+  <div class="faq">
+    <details><summary>Est-ce que ça rend mon Mac plus rapide ?</summary><p>Honnêtement, pas vraiment : macOS s'entretient bien tout seul. Abdel te rend de la place, un Bureau propre et le sourire. Méfie-toi des applis qui te promettent le contraire.</p></details>
+    <details><summary>Il peut supprimer un fichier important ?</summary><p>Tout passe par la Corbeille, et le rangement se défait en un clic. Photos, vidéos et sons ne sont jamais proposés. Seul « Vider la litière » supprime pour de bon, et il te le redemande.</p></details>
+    <details><summary>Abdel peut tout supprimer sans me demander ?</summary><p>Non. Il te montre la liste, tu coches ce que tu veux, tu confirmes. Même alors, tout part à la Corbeille. Seul le ménage automatique du Pro agit tout seul, et seulement si tu l'actives.</p></details>
+    <details><summary>Que fait-il avec mes mails ?</summary><p>Il lit l'objet et le début des nouveaux mails dans l'app Mail de ton Mac, juste pour te les annoncer. Rien n'est envoyé ailleurs. Le bouton « Supprimer » met un mail à la corbeille de Mail, uniquement quand tu cliques. Le ménage des spams et de la corbeille arrive bientôt.</p></details>
+    <details><summary>Mes fichiers partent sur internet ?</summary><p>Non. Tout se passe sur ton Mac.</p></details>
+    <details><summary>Pourquoi payer le Pro si le nettoyage est gratuit ?</summary><p>Pour qu'Abdel fasse le ménage tout seul chaque semaine, te prévienne avant que le disque soit plein, et pour les outils en plus. Et pour ses croquettes. Pendant la bêta, il est offert.</p></details>
+    <details><summary>Abdel existe vraiment ?</summary><p>Oui ! C'est un vrai chat, avec ses dossiers secrets sur Instagram et TikTok : @abdeldelakush.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="final">
+    <img src="img/logo-recent-63.webp" alt="">
+    <h2>Adopte Abdel. Ton Mac va adorer.</h2>
+    <p>Gratuit, sans abonnement, et il ne réclame que des caresses.</p>
+    <div class="ctas"><a class="btn" href="#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger gratuitement</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#"><img src="img/logo-recent-63.webp" alt="">Abdel <span>Kush</span></a>
+  <span class="sp"></span>
+  <a href="https://www.instagram.com/abdeldelakush" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@abdeldelakush" target="_blank" rel="noopener">TikTok</a>
+  <span>© 2026 Abdel Kush, payé en croquettes</span>
+</div></footer>
+
+<script>
+// teaser : démarre sans son (obligatoire), un bouton met le son et relance au début
+(function(){const v=document.getElementById('teaser'),b=document.getElementById('son');if(!v||!b)return;
+  b.addEventListener('click',()=>{if(v.muted){v.muted=false;v.currentTime=0;v.play();b.textContent='🔇 Couper le son'}else{v.muted=true;b.textContent='🔊 Mettre le son'}});
+  const p=v.play&&v.play();if(p&&p.catch)p.catch(()=>{});})();
+// barre du haut : fond flouté dès qu'on descend
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('colle', scrollY > 10), { passive: true });
+
+// Le Bureau en bazar : Abdel va chercher chaque fichier, le porte jusqu'à sa litière (PLOUF), une notif compte la place gagnée.
+const N = 83, imgs = [];
+for (let i = 1; i <= N; i++) { const im = new Image(); im.src = `img/marche-${String(i).padStart(2, '0')}.webp`; imgs.push(im); }
+const FICHIERS = [ // nom, extension, couleur, Mo (exemples pour la démo)
+  ["Installeur Zoom.dmg", "DMG", "#8a8f98", 312], ["Sans titre (2).zip", "ZIP", "#a77bd1", 48],
+  ["Capture d'écran 2025-03-14.png", "PNG", "#4f8fe0", 3.1], ["facture (3) (1).pdf", "PDF", "#e0584c", 0.2],
+  ["Copie de Copie.docx", "DOC", "#3c6fd8", 1.2], ["vieux_journal.log", "LOG", "#5f6b7a", 86],
+  ["Installeur Spotify (1).dmg", "DMG", "#8a8f98", 210]];
+const POS = [[6, 9], [20, 30], [35, 10], [49, 34], [60, 12], [72, 44], [30, 55]]; // % gauche, % haut
+const taille = mo => mo >= 1000 ? (mo / 1000).toFixed(1).replace('.', ',') + ' Go' : mo >= 1 ? Math.round(mo) + ' Mo' : Math.round(mo * 1000) + ' Ko';
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(function scene(ecran) {
+  const chat = document.getElementById('chat'), lit = ecran.querySelector('.litiere');
+  const notif = ecran.querySelector('.notif'), msg = notif.querySelector('.msg');
+  const icones = FICHIERS.map(([n, e, c]) => {
+    const d = document.createElement('div'); d.className = 'ic';
+    d.innerHTML = `<i data-e="${e}" style="--c:${c}"></i><span>${n}</span>`;
+    ecran.insertBefore(d, chat); return d;
+  });
+  let W, H, cw, ch, sol, litX, x, sens = 1, img = 0, t0 = performance.now(), cible = null, etat = 'cherche', total = 0, attente = 0;
+  function mesures() {
+    W = ecran.clientWidth; H = ecran.clientHeight; cw = W * 0.19; ch = cw * 400 / 739;
+    sol = H - (W < 600 ? 42 : 66);
+    chat.style.width = cw + 'px'; chat.style.top = (sol - ch) + 'px';
+    const lw = W * 0.12; litX = W * 0.9;
+    Object.assign(lit.style, { width: lw + 'px', height: lw * 0.4 + 'px', left: (litX - lw / 2) + 'px', top: (sol - lw * 0.4 + 4) + 'px' });
+  }
+  function placer() { icones.forEach((d, k) => { d.className = 'ic'; d.style.left = POS[k][0] + '%'; d.style.top = POS[k][1] + '%'; d.style.transform = ''; d.style.transition = ''; }); }
+  function dire(html) { msg.innerHTML = html; notif.classList.remove('on'); void notif.offsetWidth; notif.classList.add('on'); }
+  function ono(txt, px) {
+    const o = document.createElement('div'); o.className = 'ono'; o.textContent = txt;
+    o.style.left = px + 'px'; o.style.top = (sol - ch * 1.25) + 'px'; ecran.appendChild(o); setTimeout(() => o.remove(), 1150);
+  }
+  function suivante() { return icones.find(d => !d.classList.contains('parti') && !d.classList.contains('porte')); }
+  mesures(); placer(); x = -cw;
+  addEventListener('resize', mesures);
+  if (calme) { chat.style.transform = `translateX(${W * 0.25}px)`; return; }
+  cible = suivante();
+  requestAnimationFrame(function boucle(t) {
+    const dt = Math.max(0, Math.min(0.05, (t - t0) / 1000)); t0 = t;
+    const v = W * 0.15, bouche = x + (sens > 0 ? cw * 0.86 : cw * 0.14);
+    let bouge = true;
+    if (attente > 0) { attente -= dt; bouge = false; }
+    else if (etat === 'cherche' && cible) {
+      const cx = cible.offsetLeft + cible.offsetWidth / 2;
+      sens = cx > bouche ? 1 : -1;
+      if (Math.abs(cx - bouche) < 6) {           // HOP : le fichier saute dans sa gueule
+        etat = 'porte'; cible.classList.add('porte'); cible.style.transform = 'scale(.62)';
+        cible.style.left = (bouche - 46) + 'px'; cible.style.top = (sol - ch * 0.78) + 'px';
+        ono(['HOP !', 'CHOP !', 'GNAP !'][icones.indexOf(cible) % 3], bouche - 30); attente = 0.35; bouge = false;
+      }
+    } else if (etat === 'porte') {
+      sens = 1; cible.style.transition = 'none';
+      cible.style.left = (bouche - 46) + 'px';
+      if (bouche > litX - 4) {                    // PLOUF : dans la litière
+        const f = cible, [n, , , mo] = FICHIERS[icones.indexOf(f)]; total += mo;
+        f.style.transition = ''; f.classList.remove('porte'); f.classList.add('parti');
+        f.style.top = (sol - 10) + 'px'; f.style.transform = 'translateY(10px) scale(.2)';
+        ono('PLOUF !', litX - 40); dire(`<b>${n}</b> est dans ma litière. <b>${taille(total)}</b> libérés.`);
+        cible = suivante(); etat = 'cherche'; attente = 0.5;
+        if (!cible) setTimeout(() => dire(`Bureau nickel ✨ <b>${taille(total)}</b> rendus à ton Mac. Je vais faire la sieste.`), 1300);
+      }
+    } else if (!cible && x > W + 20) {           // tout est propre : on remet le bazar et on recommence
+      x = -cw - 400; total = 0; placer(); icones.forEach(d => d.classList.add('cache'));
+      requestAnimationFrame(() => icones.forEach(d => d.classList.remove('cache')));
+      setTimeout(() => { notif.classList.remove('on'); cible = suivante(); }, 2500);
+    } else if (!cible) { sens = 1; }
+    if (bouge) { x += sens * v * dt; img = (img + dt * 24) % N; }
+    chat.src = imgs[Math.floor(img)].src;
+    chat.style.transform = `translateX(${x}px) scaleX(${sens})`;
+    requestAnimationFrame(boucle);
+  });
+})(document.getElementById('ecran'));
+</script>
+<img id="balade" src="img/marche-01.webp" alt="">
+<script>
+// Abdel se balade doucement en bas de la page, demi-tour avec petit saut
+(()=>{const b=document.getElementById('balade');if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.remove();return}
+let x=-160,s=1,f=0,t0=performance.now(),tour=0,pause=0;
+requestAnimationFrame(function z(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;const W=innerWidth;
+if(pause>0)pause-=dt;else{x+=s*55*dt;f=(f+dt*18)%83;
+if((s>0&&x>W-170)||(s<0&&x<10)){pause=.6;s=-s;tour=.35}}
+let h=0,k=1;if(tour>0){tour-=dt;const p=1-tour/.35;h=Math.sin(Math.PI*p)*14;k=1-.3*Math.sin(Math.PI*p)}
+b.src=imgs[Math.floor(f)].src;b.style.transform=`translate(${x}px,${-h}px) scaleX(${s*k})`;requestAnimationFrame(z)})})();
+</script>
+</body>
+</html>
